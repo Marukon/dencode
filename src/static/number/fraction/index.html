@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN" prefix="og: http://ogp.me/ns#" data-lang3="chi_sim" data-ui-theme="">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="color-scheme" content="light dark" />
+	<link rel="canonical" href="https://dencode.com/number/fraction/" />
+	<meta name="description" content="可以进行分数的数值转换。例. &quot;1234.5&quot; &lt;=&gt; &quot;2469/2&quot;" />
+	<meta name="robots" content="index,follow,noarchive" />
+	<meta name="application-name" content="DenCode" />
+	<meta name="apple-mobile-web-app-title" content="DenCode" />
+	<meta name="format-detection" content="address=no,date=no,email=no,telephone=no,url=no" />
+	<meta property="og:site_name" content="DenCode" />
+	<meta property="og:url" content="https://dencode.com/number/fraction/" />
+	<meta property="og:image" content="https://dencode.com/static/img/icons/icon-512.png" />
+	<meta property="og:locale" content="zh-CN" />
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="分数 数值转换 在线 - DenCode" />
+	<meta property="og:description" content="可以进行分数的数值转换。例. &quot;1234.5&quot; &lt;=&gt; &quot;2469/2&quot;" />
+	<link rel="apple-touch-icon" type="image/png" href="/apple-touch-icon.png" />
+	<link rel="apple-touch-icon" type="image/svg+xml" href="/static/img/icons/icon.svg" />
+	<link rel="icon" href="/favicon.ico" sizes="any" />
+	<link rel="icon" type="image/png" sizes="192x192" href="/static/img/icons/icon-192.png" />
+	<link rel="icon" type="image/svg+xml" sizes="any" href="/static/img/icons/icon.svg" />
+	<link rel="manifest" href="/manifest.json" />
+	<link rel="stylesheet" href="/css/main.css" />
+	<script type="module" src="/js/main.js"></script>
+	<script id="scriptTesseract" data-src="https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js" integrity="sha256-AAwn2c0N72Vfd7NscqOJwKsTeTqjHLTXqrVtCcCvvH4=" crossorigin="anonymous"></script>
+	<script id="scriptZXing" data-src="https://cdn.jsdelivr.net/npm/@zxing/library@0.23.0/umd/index.min.js" integrity="sha256-Pt6UFT+wxbZ6Etet/23s2CfCsicU/cb67PJ6jyCTfqY=" crossorigin="anonymous"></script>
+	<script>
+		document.documentElement.setAttribute("data-ui-theme", (window.matchMedia?.("(prefers-color-scheme:dark)")?.matches) ? "dark" : "light");
+	</script>
+	<title>分数 数值转换 在线 - DenCode</title>
+</head>
+<body data-context-path="" data-dencode-type="number" data-dencode-method="number.fraction">
+<header role="banner">
+	<nav class="navbar" role="navigation">
+		<a id="brand" class="navbar-brand" href="/">DenCode</a>
+		<span class="navbar-text">乐享编码与解码之美！</span>
+		
+		<button type="button" class="navbar-toggler" aria-label="菜单" aria-controls="navMenu" aria-expanded="false">
+			<svg class="navbar-toggler-icon"><use href="#menu" /></svg>
+		</button>
+	</nav>
+	<nav id="navMenu" class="navbar navbar-collapsible" role="navigation">
+		<ul id="typeMenu" class="navbar-nav">
+			<li class="nav-item " data-dencode-type="all">
+				<a href="/" data-dencode-method="all.all">全部</a>
+			</li>
+			<li class="nav-item dropdown-toggle " role="button" aria-expanded="false" data-dencode-type="string">
+				<a href="/string/" data-dencode-method="string.all">字符串</a>
+				
+				<ul class="dropdown-menu" role="menu">
+					<li><a href="/string/" data-dencode-method="string.all">字符串 - 全部</a></li>
+					<li><hr /></li>
+					<li><a href="/string/bin/" data-dencode-method="string.bin">二进制字符串</a></li>
+					<li><a href="/string/hex/" data-dencode-method="string.hex">十六进制字符串</a></li>
+					<li><hr /></li>
+					<li><a href="/string/html-escape/" data-dencode-method="string.html-escape">HTML转义</a></li>
+					<li><a href="/string/url-encoding/" data-dencode-method="string.url-encoding">URL编码</a></li>
+					<li><a href="/string/punycode/" data-dencode-method="string.punycode">Punycode IDN</a></li>
+					<li><a href="/string/base32/" data-dencode-method="string.base32">Base32</a></li>
+					<li><a href="/string/base45/" data-dencode-method="string.base45">Base45</a></li>
+					<li><a href="/string/base64/" data-dencode-method="string.base64">Base64</a></li>
+					<li><a href="/string/ascii85/" data-dencode-method="string.ascii85">Ascii85</a></li>
+					<li><a href="/string/quoted-printable/" data-dencode-method="string.quoted-printable">Quoted-printable</a></li>
+					<li><a href="/string/unicode-escape/" data-dencode-method="string.unicode-escape">Unicode转义</a></li>
+					<li><a href="/string/literal/" data-dencode-method="string.literal">字符串字面量</a></li>
+					<li><hr /></li>
+					<li><a href="/string/morse-code/" data-dencode-method="string.morse-code">摩尔斯电码</a></li>
+					<li><a href="/string/braille/" data-dencode-method="string.braille">盲文</a></li>
+					<li><a href="/string/hieroglyphs/" data-dencode-method="string.hieroglyphs">象形文字 (Hieroglyph)</a></li>
+					<li><hr /></li>
+					<li><a href="/string/naming-convention/" data-dencode-method="string.naming-convention">命名规则</a></li>
+					<li><a href="/string/camel-case/" data-dencode-method="string.camel-case">❯ 驼峰式</a></li>
+					<li><a href="/string/snake-case/" data-dencode-method="string.snake-case">❯ 蛇形 (Snake Case)</a></li>
+					<li><a href="/string/kebab-case/" data-dencode-method="string.kebab-case">❯ Kebab Case</a></li>
+					<li><hr /></li>
+					<li><a href="/string/letter-case/" data-dencode-method="string.letter-case">大写・小写</a></li>
+					<li><a href="/string/character-width/" data-dencode-method="string.character-width">半角・全角字符</a></li>
+					<li><a href="/string/japanese-kana/" data-dencode-method="string.japanese-kana">日文假名 / 罗马字</a></li>
+					<li><a href="/string/unicode-normalization/" data-dencode-method="string.unicode-normalization">Unicode正规化</a></li>
+					<li><hr /></li>
+					<li><a href="/string/unicode-styled-text/" data-dencode-method="string.unicode-styled-text">Unicode 装饰文字</a></li>
+					<li><hr /></li>
+					<li><a href="/string/text-reverse/" data-dencode-method="string.text-reverse">逆序文本</a></li>
+					<li><hr /></li>
+					<li><a href="/string/line-sort/" data-dencode-method="string.line-sort">行排序</a></li>
+					<li><a href="/string/line-unique/" data-dencode-method="string.line-unique">删除重复行</a></li>
+				</ul>
+			</li>
+			<li class="nav-item dropdown-toggle active" role="button" aria-expanded="false" data-dencode-type="number">
+				<a href="/number/" data-dencode-method="number.all">数值</a>
+				
+				<ul class="dropdown-menu" role="menu">
+					<li><a href="/number/" data-dencode-method="number.all">数值 - 全部</a></li>
+					<li><hr /></li>
+					<li><a href="/number/dec/" data-dencode-method="number.dec">十进制</a></li>
+					<li><hr /></li>
+					<li><a href="/number/bin/" data-dencode-method="number.bin">二进制</a></li>
+					<li><a href="/number/oct/" data-dencode-method="number.oct">八进制</a></li>
+					<li><a href="/number/hex/" data-dencode-method="number.hex">十六进制</a></li>
+					<li><a href="/number/n-ary/" data-dencode-method="number.n-ary">N进制</a></li>
+					<li><hr /></li>
+					<li><a href="/number/fraction/" data-dencode-method="number.fraction">分数</a></li>
+					<li><hr /></li>
+					<li><a href="/number/english/" data-dencode-method="number.english">英语数字</a></li>
+					<li><a href="/number/japanese/" data-dencode-method="number.japanese">汉字数字</a></li>
+					<li><a href="/number/roman/" data-dencode-method="number.roman">罗马数字</a></li>
+				</ul>
+			</li>
+			<li class="nav-item dropdown-toggle " role="button" aria-expanded="false" data-dencode-type="date">
+				<a href="/date/" data-dencode-method="date.all">日期</a>
+				
+				<ul class="dropdown-menu" role="menu">
+					<li><a href="/date/" data-dencode-method="date.all">日期时间 - 全部</a></li>
+					<li><hr /></li>
+					<li><a href="/date/unix-time/" data-dencode-method="date.unix-time">UNIX时间戳</a></li>
+					<li><a href="/date/w3cdtf/" data-dencode-method="date.w3cdtf">W3C-DTF日期</a></li>
+					<li><a href="/date/iso8601/" data-dencode-method="date.iso8601">ISO8601日期</a></li>
+					<li><a href="/date/rfc2822/" data-dencode-method="date.rfc2822">RFC2822日期</a></li>
+					<li><a href="/date/ctime/" data-dencode-method="date.ctime">ctime日期</a></li>
+					<li><a href="/date/japanese-era/" data-dencode-method="date.japanese-era">和历</a></li>
+				</ul>
+			</li>
+			<li class="nav-item dropdown-toggle " role="button" aria-expanded="false" data-dencode-type="color">
+				<a href="/color/" data-dencode-method="color.all">颜色</a>
+				
+				<ul class="dropdown-menu" role="menu">
+					<li><a href="/color/" data-dencode-method="color.all">颜色 - 全部</a></li>
+					<li><hr /></li>
+					<li><a href="/color/name/" data-dencode-method="color.name">颜色名</a></li>
+					<li><hr /></li>
+					<li><a href="/color/rgb/" data-dencode-method="color.rgb">RGB 颜色</a></li>
+					<li><a href="/color/hsl/" data-dencode-method="color.hsl">HSL 颜色</a></li>
+					<li><a href="/color/hwb/" data-dencode-method="color.hwb">HWB 颜色</a></li>
+					<li><hr /></li>
+					<li><a href="/color/lab/" data-dencode-method="color.lab">Lab 颜色</a></li>
+					<li><a href="/color/lch/" data-dencode-method="color.lch">LCH 颜色</a></li>
+					<li><hr /></li>
+					<li><a href="/color/oklab/" data-dencode-method="color.oklab">Oklab 颜色</a></li>
+					<li><a href="/color/oklch/" data-dencode-method="color.oklch">Oklch 颜色</a></li>
+					<li><hr /></li>
+					<li><a href="/color/cmyk/" data-dencode-method="color.cmyk">CMYK 颜色</a></li>
+				</ul>
+			</li>
+			<li class="nav-item dropdown-toggle " role="button" aria-expanded="false" data-dencode-type="cipher">
+				<a href="/cipher/" data-dencode-method="cipher.all">加密</a>
+				
+				<ul class="dropdown-menu" role="menu">
+					<li><a href="/cipher/" data-dencode-method="cipher.all">加密 - 全部</a></li>
+					<li><hr /></li>
+					<li><a href="/cipher/caesar/" data-dencode-method="cipher.caesar">凯撒密码 (Caesar)</a></li>
+					<li><a href="/cipher/rot13/" data-dencode-method="cipher.rot13">ROT13</a></li>
+					<li><a href="/cipher/rot18/" data-dencode-method="cipher.rot18">ROT18</a></li>
+					<li><a href="/cipher/rot47/" data-dencode-method="cipher.rot47">ROT47</a></li>
+					<li><a href="/cipher/atbash/" data-dencode-method="cipher.atbash">阿特巴希密码 (Atbash)</a></li>
+					<li><a href="/cipher/affine/" data-dencode-method="cipher.affine">仿射密码 (Affine)</a></li>
+					<li><hr /></li>
+					<li><a href="/cipher/vigenere/" data-dencode-method="cipher.vigenere">维吉尼亚密码 (Vigenère)</a></li>
+					<li><a href="/cipher/playfair/" data-dencode-method="cipher.playfair">普莱费尔密码</a></li>
+					<li><a href="/cipher/baconian/" data-dencode-method="cipher.baconian">培根密码</a></li>
+					<li><a href="/cipher/enigma/" data-dencode-method="cipher.enigma">恩尼格玛密码机 (Enigma)</a></li>
+					<li><hr /></li>
+					<li><a href="/cipher/jis-keyboard/" data-dencode-method="cipher.jis-keyboard">JIS键盘</a></li>
+					<li><hr /></li>
+					<li><a href="/cipher/scytale/" data-dencode-method="cipher.scytale">斯库塔勒密码 (Scytale)</a></li>
+					<li><a href="/cipher/rail-fence/" data-dencode-method="cipher.rail-fence">栅栏密码 (Rail Fence)</a></li>
+				</ul>
+			</li>
+			<li class="nav-item dropdown-toggle " role="button" aria-expanded="false" data-dencode-type="hash">
+				<a href="/hash/" data-dencode-method="hash.all">哈希</a>
+				
+				<ul class="dropdown-menu" role="menu">
+					<li><a href="/hash/" data-dencode-method="hash.all">哈希 - 全部</a></li>
+					<li><hr /></li>
+					<li><a href="/hash/md2/" data-dencode-method="hash.md2">MD2</a></li>
+					<li><a href="/hash/md5/" data-dencode-method="hash.md5">MD5</a></li>
+					<li><hr /></li>
+					<li><a href="/hash/sha1/" data-dencode-method="hash.sha1">SHA-1</a></li>
+					<li><a href="/hash/sha256/" data-dencode-method="hash.sha256">SHA-256</a></li>
+					<li><a href="/hash/sha384/" data-dencode-method="hash.sha384">SHA-384</a></li>
+					<li><a href="/hash/sha512/" data-dencode-method="hash.sha512">SHA-512</a></li>
+					<li><a href="/hash/sha3/" data-dencode-method="hash.sha3">SHA-3</a></li>
+					<li><hr /></li>
+					<li><a href="/hash/crc32/" data-dencode-method="hash.crc32">CRC32</a></li>
+				</ul>
+			</li>
+		</ul>
+	</nav>
+</header>
+
+<div class="container">
+	<div id="messages" class="messages">
+	</div>
+	
+	<main role="main">
+		<h1 class="visually-hidden">分数 数值转换 在线</h1>
+		<div id="exp">
+			<div id="expHeader">
+				<span id="follow" title="固定输入框位置"><svg class="inline-icon"><use href="#pin" /></svg></span>
+				<span id="vLen" class="popover-toggle" title="字符长度" data-len-chars="0" data-len-bytes="0">0</span>
+			</div>
+			<div id="expValue">
+				<div class="input-group">
+					<textarea id="v" class="form-control" placeholder="请输入要转换的数值。(例. &quot;1234.5&quot; &lt;=&gt; &quot;2469/2&quot;)"></textarea>
+					<div class="btn-group-vertical">
+						<button type="button" id="load" class="btn btn-v-icon-label dropdown-toggle" title="加载" aria-expanded="false">
+							<svg class="inline-icon"><use href="#file-upload" /></svg>
+							<span class="btn-label">加载</span>
+							
+							<ul class="dropdown-menu dropdown-menu-end" role="menu">
+								<li id="loadFile" data-load-message="已加载" data-load-error-message="加载失败。请重试。" tabindex="0"><svg class="inline-icon"><use href="#text-file" /></svg> 从文本文件加载</li>
+								<li id="loadImage" data-load-message="已加载" data-load-error-message="加载失败。请重试。" tabindex="0"><svg class="inline-icon"><use href="#text-scan" /></svg> 从图片加载 (OCR)</li>
+								<li id="loadCode" data-load-message="已加载" data-load-error-message="加载失败。请重试。" tabindex="0"><svg class="inline-icon"><use href="#code-scan" /></svg> 从代码加载</li>
+							</ul>
+						</button>
+						<button type="button" class="btn btn-v-icon-label permanent-link popover-toggle" title="永久链接">
+							<svg class="inline-icon"><use href="#link" /></svg>
+							<span class="btn-label">链接</span>
+						</button>
+					</div>
+				</div>
+			</div>
+			<div id="expOptions">
+				<div id="oeGroup" class="btn-group btn-group-sm dropdown" data-default-value="UTF-8" style="display: none;">
+					<button type="button" class="btn" data-oe="UTF-8">UTF-8</button>
+					<button type="button" class="btn" data-oe="UTF-16BE">UTF-16</button>
+					<button type="button" class="btn" data-oe="UTF-32BE">UTF-32</button>
+					<button type="button" id="oex" class="btn" data-oe=""></button>
+					<button type="button" class="btn dropdown-toggle" aria-label="其他" aria-expanded="false"></button>
+					<ul id="oexMenu" class="dropdown-menu dropdown-menu-end" role="menu" data-default-value="GB18030">
+						<li data-oe="UTF-16LE" tabindex="0">UTF-16LE</li>
+						<li data-oe="UTF-32LE" tabindex="0">UTF-32LE</li>
+						<li><hr /></li>
+						<li data-oe="US-ASCII" tabindex="0">US-ASCII</li>
+						<li data-oe="ISO-8859-1" tabindex="0">ISO-8859-1 (Latin-1)</li>
+						<li data-oe="ISO-8859-15" tabindex="0">ISO-8859-15 (Latin-9)</li>
+						<li data-oe="windows-1252" tabindex="0">Windows-1252</li>
+						<li><hr /></li>
+						<li data-oe="ISO-8859-2" tabindex="0">ISO-8859-2 (Latin-2)</li>
+						<li data-oe="windows-1250" tabindex="0">Windows-1250</li>
+						<li><hr /></li>
+						<li data-oe="ISO-8859-3" tabindex="0">ISO-8859-3 (Latin-3)</li>
+						<li><hr /></li>
+						<li data-oe="ISO-8859-4" tabindex="0">ISO-8859-4 (Latin-4)</li>
+						<li data-oe="ISO-8859-13" tabindex="0">ISO-8859-13 (Latin-7)</li>
+						<li data-oe="windows-1257" tabindex="0">Windows-1257</li>
+						<li><hr /></li>
+						<li data-oe="Shift_JIS" tabindex="0">Shift_JIS</li>
+						<li data-oe="EUC-JP" tabindex="0">EUC-JP</li>
+						<li data-oe="ISO-2022-JP" tabindex="0">ISO-2022-JP (JIS)</li>
+						<li><hr /></li>
+						<li data-oe="GB2312" tabindex="0">GB2312 (EUC-CN)</li>
+						<li data-oe="GB18030" tabindex="0">GB18030</li>
+						<li data-oe="Big5-HKSCS" tabindex="0">Big5 / Big5-HKSCS</li>
+						<li><hr /></li>
+						<li data-oe="EUC-KR" tabindex="0">EUC-KR (KS X 1001)</li>
+						<li data-oe="ISO-2022-KR" tabindex="0">ISO-2022-KR</li>
+						<li><hr /></li>
+						<li data-oe="ISO-8859-5" tabindex="0">ISO-8859-5</li>
+						<li data-oe="windows-1251" tabindex="0">Windows-1251</li>
+						<li data-oe="KOI8-R" tabindex="0">KOI8-R</li>
+						<li data-oe="KOI8-U" tabindex="0">KOI8-U</li>
+						<li><hr /></li>
+						<li data-oe="ISO-8859-6" tabindex="0">ISO-8859-6</li>
+						<li data-oe="windows-1256" tabindex="0">Windows-1256</li>
+						<li><hr /></li>
+						<li data-oe="ISO-8859-7" tabindex="0">ISO-8859-7</li>
+						<li data-oe="windows-1253" tabindex="0">Windows-1253</li>
+						<li><hr /></li>
+						<li data-oe="ISO-8859-8" tabindex="0">ISO-8859-8</li>
+						<li data-oe="windows-1255" tabindex="0">Windows-1255</li>
+						<li><hr /></li>
+						<li data-oe="ISO-8859-9" tabindex="0">ISO-8859-9 (Latin-5)</li>
+						<li data-oe="windows-1254" tabindex="0">Windows-1254</li>
+						<li><hr /></li>
+						<li data-oe="ISCII91" tabindex="0">ISCII91</li>
+						<li><hr /></li>
+						<li data-oe="TIS-620" tabindex="0">TIS-620</li>
+						<li data-oe="windows-874" tabindex="0">Windows-874</li>
+						<li><hr /></li>
+						<li data-oe="windows-1258" tabindex="0">Windows-1258</li>
+					</ul>
+				</div>
+				<div id="nlGroup" class="btn-group btn-group-sm dropdown" data-default-value="lf" style="display: none;">
+					<button type="button" class="btn dropdown-toggle" aria-label="换行符" aria-expanded="false">
+						<span id="nl" data-nl=""></span>
+					</button>
+					<ul id="nlMenu" class="dropdown-menu" role="menu">
+						<li data-nl="lf" tabindex="0">LF (\n)</li>
+						<li data-nl="crlf" tabindex="0">CRLF (\r\n)</li>
+						<li data-nl="cr" tabindex="0">CR (\r)</li>
+					</ul>
+				</div>
+				<div id="tzGroup" class="btn-group btn-group-sm dropdown" data-default-value="UTC" style="display: none;">
+					<button type="button" class="btn dropdown-toggle" aria-label="时区" aria-expanded="false">
+						<span id="tz" data-tz=""></span>
+					</button>
+					<div id="tzMenu" class="dropdown-menu" role="menu">
+						<input type="search" id="tzMenuFilter" class="form-control" value="" />
+						<ul id="tzMenuItems"><li data-tz="UTC" tabindex="0">+00:00 UTC</li></ul>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<div id="decoded" style="display: none;">
+			<h2 aria-controls="decodedListContainer" aria-expanded="true">
+				<svg class="toggle-icon"><use href="#caret-down-square" /></svg>
+				解码结果
+				<svg id="decodingIndicator" style="display: none;"><use href="#loading-indicator" /></svg>
+			</h2>
+			<div id="decodedListContainer" class="collapsible expanded">
+				<table id="decodedList" class="dencoded-list">
+					
+					
+						<tbody>
+							
+						</tbody>
+						<tbody>
+							
+							
+							
+							
+						</tbody>
+						<tbody>
+							
+							
+							
+						</tbody>
+					
+					
+				</table>
+			</div>
+		</div>
+		
+		<div id="encoded" >
+			<h2 aria-controls="encodedListContainer" aria-expanded="true">
+				<svg class="toggle-icon"><use href="#caret-down-square" /></svg>
+				编码结果
+				<svg id="encodingIndicator" style="display: none;"><use href="#loading-indicator" /></svg>
+			</h2>
+			<div id="encodedListContainer" class="collapsible expanded">
+				<table id="encodedList" class="dencoded-list">
+					
+					
+						<tbody>
+							
+						</tbody>
+						<tbody>
+							
+							
+							
+							
+						</tbody>
+						<tbody>
+							<tr data-dencode-method="number.fraction"><th>数值转分数</th><td><span id="encNumFraction" class="for-disp"></span></td></tr>
+						</tbody>
+						<tbody>
+							
+							
+							
+						</tbody>
+					
+					
+					
+					
+					
+				</table>
+			</div>
+		</div>
+		
+		<div id="otherDencodeNav">
+			
+			
+			
+			
+			
+			
+			
+			
+			
+				<div><a class="other-dencode-link" href="#" data-other-dencode-method="number.all">其他数值转换器在这里</a></div>
+			
+		</div>
+		
+		
+			<hr />
+			<h3>关于分数 (Fraction)</h3>
+<p>分数（Fraction）是用“分子/分母”形式表示的数值，作为分子和分母的比率（商）。</p>
+
+<p>在 DenCode 中，输入的数值（整数或小数）将被转换为既约分数（不能再约分的分数）。</p>
+
+<p>分数转换示例如下。</p>
+
+<div class="table-responsive">
+	<table class="table">
+		<thead>
+			<tr><th>十进制 (输入)</th><th>分数 (输出)</th></tr>
+		</thead>
+		<tbody>
+			<tr><td class="text-right">0</td><td class="text-right">0/1</td></tr>
+			<tr><td class="text-right">1</td><td class="text-right">1/1</td></tr>
+			<tr><td class="text-right">2</td><td class="text-right">2/1</td></tr>
+			<tr><td class="text-right">0.5</td><td class="text-right">1/2</td></tr>
+			<tr><td class="text-right">0.75</td><td class="text-right">3/4</td></tr>
+			<tr><td class="text-right">1.2</td><td class="text-right">6/5</td></tr>
+			<tr><td class="text-right">-0.125</td><td class="text-right">-1/8</td></tr>
+			<tr><td class="text-right">1234.5</td><td class="text-right">2469/2</td></tr>
+		</tbody>
+	</table>
+</div>
+
+<p>以“...”结尾的小数被解释为“省略的数值”，并根据以下规则进行转换：</p>
+<ul>
+	<li><strong>如果有重复模式（循环小数）：</strong>自动检测小数部分的重复模式（循环节）并转换为精确的分数表示。</li>
+	<li><strong>如果没有重复模式：</strong>基于输入的位数作为有限小数转换为分数。</li>
+</ul>
+
+<p>以“...”结尾的小数的转换示例如下。</p>
+
+<div class="table-responsive">
+	<table class="table">
+		<thead>
+			<tr><th>十进制 (输入)</th><th>分数 (输出)</th></tr>
+		</thead>
+		<tbody>
+			<tr><td class="text-right">0.333...</td><td class="text-right">1/3</td></tr>
+			<tr><td class="text-right">0.142857142857...</td><td class="text-right">1/7</td></tr>
+			<tr><td class="text-right">0.123...</td><td class="text-right">123/1000</td></tr>
+		</tbody>
+	</table>
+</div>
+
+	</main>
+</div>
+
+<footer role="contentinfo">
+	© <a href="https://github.com/mozq/dencode" target="_blank">Mozq</a>
+	| <a href="#policy">隐私政策</a>
+</footer>
+
+
+<dialog id="messageDialog" class="modal" closedby="any">
+	<div id="messageDialogBody" class="modal-body">
+	</div>
+	<div class="modal-footer">
+		<button type="button" class="btn" data-close="modal">确定</button>
+	</div>
+</dialog>
+
+<dialog id="policyDialog" class="modal" closedby="any">
+	<div class="modal-header">
+		<span id="policyDialogLabel" class="modal-title">隐私政策</span>
+		<button type="button" class="btn-close" data-close="modal" aria-label="关闭">
+			<svg class="inline-icon"><use href="#close" /></svg>
+		</button>
+	</div>
+	<div class="modal-body">
+<h3>本地运行与隐私保护</h3>
+<p>本工具的所有编码、解码、哈希计算与色彩空间转换均完全在您的浏览器本地执行，不会向任何服务器发送或上传您输入的文本、文件或图片内容。</p>
+
+<h3>本地存储</h3>
+<p>为保留您的常用编码器选项、界面设置以及跨页面切换时的输入文本，本工具仅在浏览器的 <code>localStorage</code> 和 <code>sessionStorage</code> 中保存必要的本地状态。</p>
+
+<h3>第三方脚本与离线识别</h3>
+<p>本纯静态版本已移除访问统计与第三方广告脚本，不使用追踪 Cookie。仅当您主动点击“从图片读取文字”或“从条形码/二维码图片读取”时，浏览器才会按需从公共 CDN 加载本地 OCR（Tesseract.js）或扫码（ZXing）组件在本地完成识别。</p>
+	</div>
+	<div class="modal-footer">
+		<button type="button" class="btn" data-close="modal">关闭</button>
+	</div>
+</dialog>
+
+<div style="display:none" aria-hidden="true">
+	<div>
+		<input type="file" id="loadFileInput" accept="text/*" />
+		<input type="file" id="loadImageInput" accept="image/*;capture=camera" />
+		<input type="file" id="loadCodeInput" accept="image/*;capture=camera" />
+	</div>
+	
+	<svg>
+		<defs>
+			<symbol id="loading-indicator" viewBox="0 0 16 16">
+				<circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="32">
+					<animateTransform attributeName="transform" type="rotate" dur="1s" keyTimes="0;1" values="0 8 8;360 8 8" repeatCount="indefinite" />
+				</circle>
+			</symbol>
+			
+			<symbol id="menu" viewBox="0 0 16 16" fill="currentColor">
+				<rect x="2" y="3" width="12" height="1.5" rx="0.7" />
+				<rect x="2" y="7" width="12" height="1.5" rx="0.7" />
+				<rect x="2" y="11" width="12" height="1.5" rx="0.7" />
+			</symbol>
+			
+			<symbol id="caret-down-square" viewBox="0 0 16 16">
+				<rect x="1" y="1" rx="2" ry="2" width="14" height="14" fill="none" stroke="currentColor" stroke-width="0.9" />
+				<path d="M3.5 6 L12.5 6 L8 11.2 Z" fill="currentColor" />
+			</symbol>
+			
+			<symbol id="close" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+				<line x1="3" y1="3" x2="13" y2="13" />
+				<line x1="13" y1="3" x2="3" y2="13" />
+			</symbol>
+			
+			<symbol id="globe" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+				<circle cx="8" cy="8" r="6.5" />
+				<ellipse cx="8" cy="8" rx="2.5" ry="6.5" />
+				<path d="M1.5 8h13" />
+				<path d="M3 4.5h10" />
+				<path d="M3 11.5h10" />
+			</symbol>
+			
+			<symbol id="pin" viewBox="0 0 16 16" fill="currentColor">
+				<path d="M7.2 9.5 L8.8 9.5 L8 15.5 Z" />
+				<path d="M 2.5,9.5 A 5.5 3.5 0 0 1 13.5 9.5 Z" />
+				<rect x="5.5" y="2" width="5" height="7.5" />
+				<path d="M5.5 2 L4 0.5 L12 0.5 L10.5 2 Z" />
+			</symbol>
+			
+			<symbol id="file-upload" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+				<path d="M3.5 0.5 H10 L13.5 4 V14.5 A1 1 0 0 1 12.5 15.5 H3.5 A1 1 0 0 1 2.5 14.5 V1.5 A1 1 0 0 1 3.5 0.5 Z" />
+				<path d="M10 0.5 V4 H13.5" />
+				<path d="M8 12 V6" />
+				<path d="M5.5 8.5 L8 6 L10.5 8.5" />
+			</symbol>
+			
+			<symbol id="link" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+				<g transform="rotate(-45 8 8)">
+					<path d="M5.25 10.75 H3 A2.5 2.5 0 0 1 3 5.75 H7.25 A2.5 2.5 0 0 1 9.75 8.25 V8.5" />
+					<path d="M10.75 5.25 H13 A2.5 2.5 0 0 1 13 10.25 H8.75 A2.5 2.5 0 0 1 6.25 7.75 V7.5" />
+				</g>
+			</symbol>
+			
+			<symbol id="text-file" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+				<path d="M4 1.5 H10 L13.5 5 V14.5 A1 1 0 0 1 12.5 15.5 H3.5 A1 1 0 0 1 2.5 14.5 V2.5 A1 1 0 0 1 3.5 1.5 Z" />
+				<path d="M10 1.5 V5 H13.5" />
+				<path d="M5.5 8.5 H10.5" />
+				<path d="M5.5 11 H10.5" />
+				<path d="M5.5 6 H7.5" />
+			</symbol>
+			
+			<symbol id="text-scan" viewBox="0 0 16 16">
+				<g class="viewfinder" fill="none" stroke="currentColor" stroke-width="1.6">
+					<path d="M0 4 V0 H4" />
+					<path d="M16 4 V0 H12" />
+					<path d="M0 12 V16 H4" />
+					<path d="M16 12 V16 H12" />
+				</g>
+				<g class="text-file" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+					<path d="M3 2.5 H10.5 L13 5 V13.5 H3 Z" />
+					<path d="M10.5 2.5 V5 H13" />
+					<path d="M5.5 7 H9.5" />
+					<path d="M5.5 9 H10.5" />
+					<path d="M5.5 11 H8.5" />
+				</g>
+			</symbol>
+			
+			<symbol id="code-scan" viewBox="0 0 16 16">
+				<g class="viewfinder" fill="none" stroke="currentColor" stroke-width="1.6">
+					<path d="M0 4 V0 H4" />
+					<path d="M16 4 V0 H12" />
+					<path d="M0 12 V16 H4" />
+					<path d="M16 12 V16 H12" />
+				</g>
+				<g class="qr-code" fill="currentColor">
+					<path d="M2.5 2.5 H6.5 V6.5 H2.5 Z M3.5 3.5 V5.5 H5.5 V3.5 Z M4 4 H5 V5 H4 Z" fill-rule="evenodd" />
+					<path d="M9.5 2.5 H13.5 V6.5 H9.5 Z M10.5 3.5 V5.5 H12.5 V3.5 Z M11 4 H12 V5 H11 Z" fill-rule="evenodd" />
+					<rect x="7" y="3" width="1" height="1" />
+					<rect x="7" y="5" width="2" height="1" />
+					<rect x="3" y="7" width="2" height="1" />
+					<rect x="6" y="7" width="1" height="1" />
+					<rect x="8" y="7" width="3" height="1" />
+					<rect x="12" y="7" width="1" height="1" />
+				</g>
+				<g class="barcode" fill="currentColor">
+					<rect x="2.5" y="9.5" width="1" height="4" />
+					<rect x="4.5" y="9.5" width="1.5" height="4" />
+					<rect x="7" y="9.5" width="1" height="4" />
+					<rect x="9" y="9.5" width="2" height="4" />
+					<rect x="12" y="9.5" width="1.5" height="4" />
+				</g>
+			</symbol>
+			
+			<symbol id="copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2">
+				<path d="M 10.5 5.5 V 2.5 A 1.5 1.5 0 0 0 9 1 H 2.5 A 1.5 1.5 0 0 0 1 2.5 V 9 A 1.5 1.5 0 0 0 2.5 10.5 H 5.5" />
+				<rect x="5.5" y="5.5" width="9.5" height="9.5" rx="1.5" />
+			</symbol>
+			
+			<symbol id="share" viewBox="0 0 16 16" fill="currentColor" stroke="currentColor" stroke-width="1.2">
+				<path d="M2.5 8 L13.5 2.5" />
+				<path d="M2.5 8 L13.5 13.5" />
+				<circle cx="13.5" cy="2.5" r="1.9" />
+				<circle cx="13.5" cy="13.5" r="1.9" />
+				<circle cx="2.5" cy="8" r="1.9" />
+			</symbol>
+		</defs>
+	</svg>
+	
+	<template id="popoverTmpl">
+		<div class="popover">
+			<div class="popover-header">{{title}}</div>
+			<div class="popover-body">{{body}}</div>
+		</div>
+	</template>
+	
+	<template id="messageTmpl">
+		<div class="message message-{{level}}" data-message-id="{{messageId}}" role="alert">
+			<strong>{{message}}</strong>
+			<p>{{detail}}</p>
+			<button type="button" class="btn-close" data-close="message" aria-label="关闭">
+				<svg class="inline-icon"><use href="#close" /></svg>
+			</button>
+		</div>
+	</template>
+	
+	<template id="forCopyTmpl">
+		<div class="for-copy">
+			<div class="input-group">
+				<textarea id="{{id}}ForCopy" class="form-control select-on-focus" rows="2" readonly>{{value}}</textarea>
+				<span class="btn-group-vertical">
+					<button type="button" class="btn btn-v-icon-label copy-to-clipboard" title="复制到剪贴板" data-copy-id="{{id}}ForCopy" data-copy-message="已复制" data-copy-error-message="复制失败">
+						<svg class="inline-icon"><use href="#copy" /></svg>
+						<span class="btn-label">复制</span>
+					</button>
+					<button type="button" class="btn btn-v-icon-label permanent-link popover-toggle" title="永久链接">
+						<svg class="inline-icon"><use href="#link" /></svg>
+						<span class="btn-label">链接</span>
+					</button>
+				</span>
+			</div>
+		</div>
+	</template>
+	
+	<template id="lengthTmpl">
+		{{chars}}
+		{{#oneChar}}字符{{/oneChar}}
+		{{^oneChar}}字符{{/oneChar}}
+		/
+		{{bytes}}
+		{{#oneByte}}字节{{/oneByte}}
+		{{^oneByte}}字节{{/oneByte}}
+	</template>
+	
+	<template id="permanentLinkTmpl">
+		<div id="permanentLink" class="input-group">
+			<input type="text" id="linkURL" class="form-control select-on-focus" value="{{permanentLink}}" readonly />
+			<button type="button" class="btn btn-v-icon-label copy-to-clipboard" title="复制到剪贴板" data-copy-id="linkURL" data-copy-message="已复制" data-copy-error-message="复制失败">
+				<svg class="inline-icon"><use href="#copy" /></svg>
+				<span class="btn-label">复制</span>
+			</button>
+			<button type="button" class="btn btn-v-icon-label dropdown-toggle toggle-manual share" aria-expanded="false">
+				<svg class="inline-icon"><use href="#share" /></svg>
+				<span class="btn-label">分享</span>
+	
+				<ul class="dropdown-menu" role="menu">
+					<li><a class="share-link" href="{{permanentLink}}" rel="nofollow" target="_blank" data-share-method="openNewPage">在新页面打开</a></li>
+					<li><a class="share-link" href="mailto:?body=%0D%0A{{permanentLinkUrlEncoded}}" rel="nofollow" data-share-method="sendByEmail">通过邮件发送</a></li>
+					<li><a class="share-link" href="https://twitter.com/share?url={{permanentLinkUrlEncoded}}" rel="nofollow" target="_blank" data-share-method="shareOnTwitter">分享到 Twitter</a></li>
+					<li><a class="share-link" href="https://www.facebook.com/sharer/sharer.php?u={{permanentLinkUrlEncoded}}" rel="nofollow" target="_blank" data-share-method="shareOnFacebook">分享到 Facebook</a></li>
+				</ul>
+			</button>
+		</div>
+	</template>
+	
+	<script id="dencoderDefs" type="application/json">{"*":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"all.all":{"hasEncoder":true,"hasDecoder":true,"useOe":true,"useNl":true,"useTz":true},"string.all":{"hasEncoder":true,"hasDecoder":true,"useOe":true,"useNl":true,"useTz":false},"string.bin":{"hasEncoder":true,"hasDecoder":true,"useOe":true,"useNl":true,"useTz":false},"string.hex":{"hasEncoder":true,"hasDecoder":true,"useOe":true,"useNl":true,"useTz":false},"string.html-escape":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":true,"useTz":false},"string.url-encoding":{"hasEncoder":true,"hasDecoder":true,"useOe":true,"useNl":true,"useTz":false},"string.punycode":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"string.base32":{"hasEncoder":true,"hasDecoder":true,"useOe":true,"useNl":true,"useTz":false},"string.base45":{"hasEncoder":true,"hasDecoder":true,"useOe":true,"useNl":true,"useTz":false},"string.base64":{"hasEncoder":true,"hasDecoder":true,"useOe":true,"useNl":true,"useTz":false},"string.ascii85":{"hasEncoder":true,"hasDecoder":true,"useOe":true,"useNl":true,"useTz":false},"string.quoted-printable":{"hasEncoder":true,"hasDecoder":true,"useOe":true,"useNl":true,"useTz":false},"string.unicode-escape":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":true,"useTz":false},"string.literal":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":true,"useTz":false},"string.morse-code":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"string.braille":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"string.hieroglyphs":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"string.naming-convention":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"string.camel-case":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"string.snake-case":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"string.kebab-case":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"string.letter-case":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"string.character-width":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"string.japanese-kana":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"string.unicode-normalization":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"string.unicode-styled-text":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"string.text-reverse":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"string.line-sort":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"string.line-unique":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"number.all":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"number.dec":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"number.bin":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"number.oct":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"number.hex":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"number.n-ary":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"number.fraction":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"number.english":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"number.japanese":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"number.roman":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"date.all":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":true},"date.unix-time":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":true},"date.w3cdtf":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":true},"date.iso8601":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":true},"date.rfc2822":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":true},"date.ctime":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":true},"date.japanese-era":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":true},"color.all":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"color.name":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"color.rgb":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"color.hsl":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"color.hwb":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"color.lab":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"color.lch":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"color.oklab":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"color.oklch":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"color.cmyk":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"cipher.all":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"cipher.caesar":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"cipher.rot13":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"cipher.rot18":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"cipher.rot47":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"cipher.atbash":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"cipher.affine":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"cipher.vigenere":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"cipher.playfair":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"cipher.baconian":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"cipher.enigma":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"cipher.jis-keyboard":{"hasEncoder":true,"hasDecoder":false,"useOe":false,"useNl":false,"useTz":false},"cipher.scytale":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"cipher.rail-fence":{"hasEncoder":true,"hasDecoder":true,"useOe":false,"useNl":false,"useTz":false},"hash.all":{"hasEncoder":true,"hasDecoder":false,"useOe":true,"useNl":true,"useTz":false},"hash.md2":{"hasEncoder":true,"hasDecoder":false,"useOe":true,"useNl":true,"useTz":false},"hash.md5":{"hasEncoder":true,"hasDecoder":false,"useOe":true,"useNl":true,"useTz":false},"hash.sha1":{"hasEncoder":true,"hasDecoder":false,"useOe":true,"useNl":true,"useTz":false},"hash.sha256":{"hasEncoder":true,"hasDecoder":false,"useOe":true,"useNl":true,"useTz":false},"hash.sha384":{"hasEncoder":true,"hasDecoder":false,"useOe":true,"useNl":true,"useTz":false},"hash.sha512":{"hasEncoder":true,"hasDecoder":false,"useOe":true,"useNl":true,"useTz":false},"hash.sha3":{"hasEncoder":true,"hasDecoder":false,"useOe":true,"useNl":true,"useTz":false},"hash.crc32":{"hasEncoder":true,"hasDecoder":false,"useOe":true,"useNl":true,"useTz":false}}</script>
+	
+	<script type="text/message" data-id="default.error" data-level="fatal" data-message="处理中发生错误。" data-detail=""></script>
+	<script type="text/message" data-id="network.error" data-level="warn" data-message="连接失败。请检查您的互联网连接。" data-detail=""></script>
+</div>
+</body>
+</html>

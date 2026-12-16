@@ -21,3 +21,7 @@ Thumbs.db
 # Others
 *.bak
 /bin/
+
+# Node / Vite build
+/node_modules/
+/dist/
