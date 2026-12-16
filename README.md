@@ -1,193 +1,67 @@
-DenCode
-============================
-DenCode is a web application for encoding and decoding values.  
-e.g. HTML Escape / URL Encoding / Base64 / MD5 / SHA-1 / CRC32 / and many other String, Number, DateTime, Color, Cipher, Hash formats
+# DenCode（纯静态简体中文改造版）
 
-## Website
-[https://dencode.com/](https://dencode.com/)
+本项目是基于 [DenCode](https://github.com/mozq/dencode) 改造的**纯静态、简体中文化 Web 应用**，将原有 Java/Servlet 后端计算逻辑完整迁移至浏览器端，无需后端服务器即可运行与部署。
 
-## Usage
+## 改造特性
 
-### Use DenCode online:
-You can use DenCode online without downloading it.
+- **纯静态架构**：字符串、数值、日期时间、颜色空间（含基于 WebAssembly 的 LittleCMS ICC 配置文件转换）、古典密码与哈希摘要均在用户浏览器本地完成计算，可直接托管于任意静态站点托管服务、CDN 或 Nginx 等静态文件服务器。
+- **零服务端数据上传**：所有输入文本、文件与色彩/时间计算均在本地执行，已移除第三方访问统计与广告脚本。
+- **全面简体中文化**：页面界面、编码器标题与说明文档、输入选项提示、本地隐私声明及 404 页面均已完成简体中文化（`zh-CN`）。
+- **完整静态路由与离线识别**：通过静态页面生成脚本与 Vite 多页构建生成全部 79 个独立工具路由目录（`/string/bin/`、`/color/cmyk/`、`/cipher/enigma/` 等）、`404.html` 及 `sitemap.xml`；图片 OCR 与扫码识别在用户主动选择图片时按需在本地运行。
 
-[https://dencode.com/](https://dencode.com/)
+## 本地开发与构建
 
-### Run using Docker:
-With [Docker](https://www.docker.com/), you can run DenCode wherever you want.
+环境要求：Node.js 20+（已在 Node.js v26.15.0 验证通过）。
 
 ```bash
-docker run -p 8080:8080 ghcr.io/mozq/dencode:latest
+# 安装依赖
+npm install
+
+# 生成简体中文静态页面模板并启动本地开发服务器
+npm run dev
+
+# 生成静态 HTML 并执行 Vite 生产构建（产物输出至 dist/ 目录）
+npm run build
+
+# 本地预览生产构建产物
+npm run preview
 ```
 
-After startup, DenCode can be accessed at http://localhost:8080/ .
-
-### Build using Gradle:
-If you want to build DenCode from the source code yourself, use [Gradle](https://gradle.org/) within the project.
-Install [Java SE Development Kit (JDK)](https://www.oracle.com/java/technologies/downloads/) and run the following command on the project root directory.
-Build artifacts are stored in build/app/ directory.
+如仅需重新生成 `src/static/` 下的静态页面而不打包，可运行：
 
 ```bash
-./gradlew build
+npm run generate
 ```
 
-If you want to run DenCode as well, run the following command.
+### 运行单元测试
 
 ```bash
-./gradlew runApp
+npm test
 ```
 
-### Deploy to Google App Engine:
-Install [Google Cloud SDK](https://cloud.google.com/sdk/) and run the following commands.
-First two commands, `gcloud auth` and `gcloud config`, only need to be run for the first time.
+## 静态部署说明
 
-```bash
-gcloud auth login
-gcloud config set project {PROJECT_ID}
+本项目的生产构建输出目录为 `dist/`，兼容任意标准静态网站托管服务与 HTTP 静态服务器：
 
-./gradlew build
-cp src/main/appengine/app.yaml build/app/
-gcloud app deploy build/app/app.yaml --no-promote --no-stop-previous-version
-```
+- **安装命令**：`npm install`
+- **构建命令**：`npm run build`
+- **发布目录**：`dist`
 
-(Please replace {PROJECT_ID} with your own project ID.)
+构建产物中各功能页面均生成了对应的目录索引文件（如 `dist/string/base64/index.html`）以及根级 `dist/404.html`、`dist/sitemap.xml` 与 `dist/static/color_profiles/*.icc`。
 
-## Supported encoding
-- [String](https://dencode.com/string)
-    - [Bin String](https://dencode.com/string/bin)
-    - [Hex String](https://dencode.com/string/hex)
-    - [HTML Escape](https://dencode.com/string/html-escape)
-    - [URL Encoding](https://dencode.com/string/url-encoding)
-    - [Punycode IDN](https://dencode.com/string/punycode)
-    - [Base32](https://dencode.com/string/base32)
-    - [Base45](https://dencode.com/string/base45)
-    - [Base64](https://dencode.com/string/base64)
-    - [Ascii85](https://dencode.com/string/ascii85)
-    - [Quoted-printable](https://dencode.com/string/quoted-printable)
-    - [Unicode Escape](https://dencode.com/string/unicode-escape)
-    - [String Literal](https://dencode.com/string/literal)
-    - [Morse Code](https://dencode.com/string/morse-code)
-    - [Braille](https://dencode.com/string/braille)
-    - [Hieroglyphs](https://dencode.com/string/hieroglyphs)
-    - [Naming Convention](https://dencode.com/string/naming-convention)
-        - [Camel Case](https://dencode.com/string/camel-case)
-        - [Snake Case](https://dencode.com/string/snake-case)
-        - [Kebab Case](https://dencode.com/string/kebab-case)
-    - [Letter Case (Upper, Lower, Swap, Capital)](https://dencode.com/string/letter-case)
-    - [Character Width (Half, Full)](https://dencode.com/string/character-width)
-    - [Japanese Kana / Romaji](https://dencode.com/string/japanese-kana)
-    - [Unicode Normalization](https://dencode.com/string/unicode-normalization)
-    - [Unicode Styled Text](https://dencode.com/string/unicode-styled-text)
-    - [Text Reverse](https://dencode.com/string/text-reverse)
-    - [Line Sort](https://dencode.com/string/line-sort)
-    - [Line Unique](https://dencode.com/string/line-unique)
-- [Number](https://dencode.com/number)
-    - [Decimal Numbers](https://dencode.com/number/dec)
-    - [Binary Numbers](https://dencode.com/number/bin)
-    - [Octal Numbers](https://dencode.com/number/oct)
-    - [Hexadecimal Numbers](https://dencode.com/number/hex)
-    - [N-ary Numbers](https://dencode.com/number/n-ary)
-    - [Fraction Numbers](https://dencode.com/number/fraction)
-    - [English Numerals](https://dencode.com/number/english)
-    - [Kanji Numerals](https://dencode.com/number/japanese)
-    - [Roman Numerals](https://dencode.com/number/roman)
-- [Date](https://dencode.com/date)
-    - [UNIX Time](https://dencode.com/date/unix-time)
-    - [W3C-DTF Date](https://dencode.com/date/w3cdtf)
-    - [ISO8601 Date](https://dencode.com/date/iso8601)
-    - [RFC2822 Date](https://dencode.com/date/rfc2822)
-    - [CTime Date](https://dencode.com/date/ctime)
-    - [Japanese Era](https://dencode.com/date/japanese-era)
-- [Color](https://dencode.com/color)
-    - [Color Name](https://dencode.com/color/name)
-    - [RGB Color](https://dencode.com/color/rgb)
-    - [HSL Color](https://dencode.com/color/hsl)
-    - [HWB Color](https://dencode.com/color/hwb)
-    - [Lab Color](https://dencode.com/color/lab)
-    - [LCH Color](https://dencode.com/color/lch)
-    - [Oklab Color](https://dencode.com/color/oklab)
-    - [Oklch Color](https://dencode.com/color/oklch)
-    - [CMYK Color](https://dencode.com/color/cmyk)
-- [Cipher](https://dencode.com/cipher)
-    - [Caesar Cipher](https://dencode.com/cipher/caesar)
-    - [ROT13](https://dencode.com/cipher/rot13)
-    - [ROT18](https://dencode.com/cipher/rot18)
-    - [ROT47](https://dencode.com/cipher/rot47)
-    - [Atbash Cipher](https://dencode.com/cipher/atbash)
-    - [Affine Cipher](https://dencode.com/cipher/affine)
-    - [Vigenère Cipher](https://dencode.com/cipher/vigenere)
-    - [Playfair Cipher](https://dencode.com/cipher/playfair)
-    - [Baconian Cipher](https://dencode.com/cipher/baconian)
-    - [Enigma Cipher](https://dencode.com/cipher/enigma)
-    - [JIS Keyboard](https://dencode.com/cipher/jis-keyboard)
-    - [Scytale Cipher](https://dencode.com/cipher/scytale)
-    - [Rail Fence Cipher](https://dencode.com/cipher/rail-fence)
-- [Hash](https://dencode.com/hash)
-    - [MD2](https://dencode.com/hash/md2)
-    - [MD5](https://dencode.com/hash/md5)
-    - [SHA-1](https://dencode.com/hash/sha1)
-    - [SHA-256](https://dencode.com/hash/sha256)
-    - [SHA-384](https://dencode.com/hash/sha384)
-    - [SHA-512](https://dencode.com/hash/sha512)
-    - [SHA-3](https://dencode.com/hash/sha3)
-    - [CRC32](https://dencode.com/hash/crc32)
+## 支持的编解码与工具类别
 
-## I18n support
-DenCode supports the following languages:
+- **字符串（String）**：二进制、十六进制、HTML 转义、URL 编码、Punycode、Base32、Base45（支持 HC1/COSE CBOR）、Base64（支持 RFC 2047）、Ascii85（Z85 / Adobe / btoa）、Quoted-Printable、Unicode 转义（含字符名称 `\N{...}`）、字符串字面量、摩尔斯电码、盲文（UEB / 日语点字）、圣书体象形文字、命名规范（驼峰 / 蛇形 / 短横线）、大小写转换、半角全角、日文假名与罗马字、Unicode 正规化（NFC / NFKC）、Unicode 艺术字、文本反转、行排序、行去重
+- **数值（Number）**：十进制、二进制、八进制、十六进制、任意 N 进制（2~36）、分数、英文数字、汉字数字、罗马数字
+- **日期时间（DateTime）**：UNIX 时间戳、W3C-DTF、ISO 8601（基本 / 扩展 / 星期 / 年积日）、RFC 2822、CTime、日本和历（支持本地时区切换）
+- **颜色（Color）**：颜色名称、RGB / sRGB / Display P3 / Adobe RGB / ProPhoto RGB / Rec.2020、HSL、HWB、Lab、LCH、Oklab、Oklch、CMYK（支持简单线性公式及 SWOP / FOGRA / GRACoL ICC 配置文件）
+- **加密与古典密码（Cipher）**：凯撒密码、ROT13、ROT18、ROT47、阿特巴希密码、仿射密码、维吉尼亚密码、普莱费尔密码、培根密码、恩尼格玛密码机（Enigma 19 种机型）、JIS 键盘转换、斯巴达密码棒、栅栏密码
+- **哈希算法（Hash）**：MD2、MD5、SHA-1、SHA-256、SHA-384、SHA-512、SHA-3（224 / 256 / 384 / 512）、CRC32
 
-- [English (en)](https://dencode.com/en/)
-- [German (de)](https://dencode.com/de/)
-- [Spanish (es)](https://dencode.com/es/)
-- [French (fr)](https://dencode.com/fr/)
-- [Hindi (hi)](https://dencode.com/hi/)
-- [Indonesian (id)](https://dencode.com/id/)
-- [Italian (it)](https://dencode.com/it/)
-- [Japanese (ja)](https://dencode.com/ja/)
-- [Korean (ko)](https://dencode.com/ko/)
-- [Dutch (nl)](https://dencode.com/nl/)
-- [Polish (pl)](https://dencode.com/pl/)
-- [Portuguese (pt)](https://dencode.com/pt/)
-- [Russian (ru)](https://dencode.com/ru/)
-- [Vietnamese (vi)](https://dencode.com/vi/)
-- [Chinese Simplified (zh-CN)](https://dencode.com/zh-cn/)
-- [Chinese Traditional - Hong Kong (zh-HK)](https://dencode.com/zh-hk/)
-- [Chinese Traditional - Taiwan (zh-TW)](https://dencode.com/zh-tw/)
+## 许可证与第三方声明
 
-If you want to add other languages, please add or modify the following source code.
-
-- Add a translated messages file. Supported languages are detected from the file name.
-    - /src/main/resources/messages_{language}.properties [Required]
-- Add translated page fragments
-    - /src/main/webapp/WEB-INF/pages/policy_{language}.inc.jsp [Optional]
-    - /src/main/webapp/WEB-INF/pages/{type}/method-desc_{method}_{language}.inc.jsp [Optional]
-
-For the `{language}` part, use `_` for regional variants in `*.properties` file names and `-` in `*.jsp` file names. (e.g. `messages_zh_CN.properties`, `policy_zh-CN.inc.jsp`)
-
-## How to add another encoder and decoder
-If you want to add a new encoder or decoder, please add or modify the following source code.
-
-- Add a new dencoder class
-    - /src/main/java/com/dencode/logic/dencoder/*Dencoder.java [Required]
-- Append the encoding and decoding rows for the dencoder
-    - /src/main/webapp/WEB-INF/pages/index.jsp [Required]
-- Append label texts for index.jsp
-    - /src/main/resources/messages_{language}.properties [Required]
-- Add description files
-    - /src/main/webapp/WEB-INF/pages/{type}/method-desc_{method}_{language}.inc.jsp [Optional]
-
-## Third-party color profiles
-DenCode includes third-party ICC color profiles for some CMYK color conversions.
-These profile files are licensed separately from DenCode's Apache License 2.0
-source code, and are redistributed without modification with their notices or
-license terms.
-
-- `Coated_Fogra39L_VIGC_300.icc` / `Coated Fogra39L VIGC 300` is provided by
-  VIGC with permission of X-Rite, Inc. See
-  `THIRD-PARTY-NOTICES/Coated_Fogra39L_VIGC_300.txt`.
-- `GRACoL2013_CRPC6.icc` is provided by Idealliance with permission of
-  X-Rite, Inc. See `THIRD-PARTY-NOTICES/GRACoL2013_CRPC6.txt`.
-- `SWOP2013C3_CRPC5.icc` is provided by Idealliance with permission of
-  X-Rite, Inc. See `THIRD-PARTY-NOTICES/SWOP2013C3_CRPC5.txt`.
-
-## Client applications
-- Windows: [DenCode plugin for PowerToys Run](https://github.com/hlaueriksson/Community.PowerToys.Run.Plugins#dencode) by [Henrik Lau Eriksson](https://github.com/hlaueriksson)
+- 源码遵循上游 [LICENSE.txt](LICENSE.txt)（Apache License 2.0）及 [NOTICE.txt](NOTICE.txt)。
+- CMYK ICC 色彩配置文件保留原始未经修改的授权文件重新分发，详见 `THIRD-PARTY-NOTICES/` 目录：
+  - `THIRD-PARTY-NOTICES/Coated_Fogra39L_VIGC_300.txt`
+  - `THIRD-PARTY-NOTICES/GRACoL2013_CRPC6.txt`
+  - `THIRD-PARTY-NOTICES/SWOP2013C3_CRPC5.txt`
